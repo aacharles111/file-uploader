@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upload</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#111827;--muted:#6b7280;--line:#d1d5db;--accent:#2563eb;--ok:#15803d;--err:#b91c1c}*{box-sizing:border-box}html,body{height:100%;margin:0}body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);display:flex;align-items:center;justify-content:center;padding:24px}main{width:100%;max-width:520px;text-align:center}.drop{background:var(--card);border:2px dashed var(--line);border-radius:16px;padding:56px 24px;cursor:pointer;transition:border-color .15s,background .15s;display:flex;flex-direction:column;align-items:center;gap:10px;outline:none}.drop:hover,.drop:focus-visible{border-color:var(--accent)}body.dragging .drop{border-color:var(--accent);background:#eff6ff}.drop svg{width:44px;height:44px;color:var(--accent)}.btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:12px 28px;font:inherit;font-weight:600;font-size:16px;cursor:pointer}.drop .sub{color:var(--muted);font-size:14px}.target{color:var(--muted);font-size:13px;margin-top:14px}.target code{background:#e5e7eb;padding:1px 6px;border-radius:4px}ul{list-style:none;padding:0;margin:20px 0 0;text-align:left}li{background:var(--card);border:1px solid #e5e7eb;border-radius:10px;padding:10px 14px;margin-bottom:8px;display:flex;justify-content:space-between;gap:12px;font-size:14px}li .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}li .status{flex-shrink:0;color:var(--muted)}li.ok .status{color:var(--ok)}li.err .status{color:var(--err)}li a{color:inherit}.link{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;margin-top:16px}dialog{border:0;border-radius:14px;padding:24px;width:min(440px,92vw);text-align:left}dialog::backdrop{background:rgba(17,24,39,.45)}dialog h2{margin:0 0 12px;font-size:18px}dialog label{display:block;font-weight:600;font-size:14px}dialog input{width:100%;margin-top:6px;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit}dialog .hint{color:var(--muted);font-size:13px;margin:8px 0 0}dialog .error{color:var(--err);font-size:13px;min-height:1.5em;margin:8px 0 0}dialog .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}dialog .secondary{background:#e5e7eb;color:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+<div id="drop" class="drop" tabindex="0" role="button" aria-label="Upload files">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>
+</svg>
+<span class="btn">Upload</span>
+<span class="sub">or drag and drop any files here</span>
+</div>
+<input type="file" id="file" multiple hidden>
+<div class="target" id="target"></div>
+<ul id="log"></ul>
+<button class="link" id="settings" type="button">Change GitHub token</button>
+</main>
+<dialog id="setup">
+<form id="setupForm">
+<h2>Connect to GitHub</h2>
+<label for="token">Access token</label>
+<input id="token" type="password" autocomplete="off" placeholder="github_pat_..." required>
+<p class="hint">Use a fine-grained token with <b>Contents: Read and write</b> on this one repository only.
+It's saved in this browser, never in the site's code.</p>
+<p class="error" id="setupError"></p>
+<div class="actions">
+<button class="btn secondary" type="button" id="cancel">Cancel</button>
+<button class="btn" type="submit" id="saveBtn">Save</button>
+</div>
+</form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
