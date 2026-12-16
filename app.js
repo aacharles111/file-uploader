@@ -4,7 +4,7 @@ repo:   "uploads",
 branch: "main",
 folder: "",                       // folder inside the repo ("" = repo root)
 overwrite: true,
-token: "PASTE_YOUR_TOKEN_HERE"
+token: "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"
 };
 const TOKEN_KEY = `gh-upload-token:${CONFIG.owner}/${CONFIG.repo}`;
 const $ = (id) => document.getElementById(id);
